@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2D5B39" />
+  <title>Greenle – התקנה</title>
+  <style>
+    :root{
+      --green:#2D5B39;
+      --bg:#EAF4EC;
+      --card:#ffffff;
+      --border:#D7E6DC;
+      --muted:#4B5563;
+    }
+    body{
+      font-family:system-ui,Arial;
+      max-width:560px;
+      margin:24px auto;
+      padding:0 14px 40px;
+      direction:rtl;
+      text-align:right;
+      background:var(--bg);
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .top img{height:34px;width:auto}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      margin:12px 0;
+    }
+    h1{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    button,a.btn{
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--green);
+      background:var(--green);
+      color:#fff;
+      cursor:pointer;
+      font-size:16px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .ghost{background:#fff;color:var(--green)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1 id="tTitle">התקנת אפליקציית Greenle</h1>
+      <div class="muted" id="tSub">התקנה לוקחת פחות מדקה</div>
+    </div>
+</div>
+
+  <div class="card" id="androidCard">
+    <div><b>Android</b></div>
+    <p class="muted" id="tAndroid">באנדרואיד בדרך כלל תופיע בקשה להתקנה. אם לא – בתפריט ⋮ בחרו “Install app”.</p>
+    <div class="row">
+      <button id="installBtn">התקן אפליקציה</button>
+      <a class="btn ghost" href="./index.html">פתח את האפליקציה</a>
+    </div>
+  </div>
+
+  <div class="card" id="iosCard">
+    <div><b>iPhone</b></div>
+    <p class="muted" id="tIOS">לחצו על כפתור שיתוף (⬆️) ואז “Add to Home Screen”</p>
+    <div class="row">
+      <a class="btn ghost" href="./index.html">פתח את האפליקציה</a>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js?v=3.3.0');
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    installBtn.style.display = 'none';
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch(e) {}
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    document.getElementById('iosCard').style.display = isIOS ? 'block' : 'none';
+    document.getElementById('androidCard').style.display = isIOS ? 'none' : 'block';
+  </script>
+
+  <footer style="position:fixed;bottom:10px;right:12px;font-size:12px;color:#5b6d63;opacity:.9">גרסה: v4.0</footer>
+</body>
+</html>

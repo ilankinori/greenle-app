@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2D5B39" />
+  <title>Greenle – תזכורות</title>
+  <style>
+    :root{
+      --green:#2D5B39;
+      --bg:#EAF4EC;
+      --card:#ffffff;
+      --border:#D7E6DC;
+      --muted:#4B5563;
+      --water:#D9EEF6;
+    }
+    body{
+      font-family:system-ui,Arial;
+      max-width:680px;
+      margin:18px auto;
+      padding:0 14px 60px;
+      direction:rtl;
+      text-align:right;
+      background:var(--bg);
+    }
+    header{
+      display:flex;
+      direction:ltr;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .brand .logo{
+      width:64px;
+      height:auto;
+      display:block;
+    }
+    h1{font-size:22px;margin:0}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      margin:12px 0;
+      box-shadow:0 1px 0 rgba(0,0,0,0.02);
+    }
+    .sep{height:1px;background:#edf2ee;margin:10px 0}
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f3f5f3;
+      color:var(--green);
+      border:1px solid var(--border);
+      font-size:12px;
+      line-height:1.2;
+    }
+    button,a.btn{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid #b9c7bf;
+      background:#fff;
+      cursor:pointer;
+      text-decoration:none;
+      color:#000;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    button.primary{
+      border-color:var(--green);
+      background:var(--green);
+      color:#fff;
+    }
+    button.danger{
+      border-color:#a11;
+      background:#fff;
+      color:#a11;
+    }
+    button.ghost{
+      border-color:var(--green);
+      background:#fff;
+      color:var(--green);
+    }
+    input[type="time"]{
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid #b9c7bf;
+      background:#fff;
+    }
+    .hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin:10px 0 4px;
+    }
+    .hero .illustration{
+      width:150px;
+      max-width:32vw;
+      height:auto;
+      display:block;
+    }
+    footer{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background:rgba(234,244,236,0.92);
+      border-top:1px solid var(--border);
+      padding:10px 0;
+      backdrop-filter:saturate(1.1) blur(4px);
+    }
+    footer .wrap{
+      max-width:680px;
+      margin:0 auto;
+      padding:0 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    footer img{height:22px;width:auto;opacity:0.9}
+    @media (max-width:520px){
+      .brand .logo{width:54px}
+      .hero .illustration{width:120px}
+      h1{font-size:20px}
+    }
+  
+    /* V3 top bar layout */
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:8px;
+    }
+    .top-center{
+      flex:1;
+      text-align:center;
+      direction:rtl;
+    }
+    .top-actions{
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      margin:8px 0 10px;
+      flex-wrap:wrap;
+    }
+    .top-btn{
+      width:150px;
+      height:40px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:500;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      cursor:pointer;
+      background:#fff;
+      color:var(--green);
+      border:1px solid var(--green);
+      box-sizing:border-box;
+      user-select:none;
+    }
+    .top-btn:hover{filter:brightness(0.98)}
+
+    .version{position:fixed;bottom:10px;right:12px;font-size:12px;color:#5b6d63;opacity:.9}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+<div class="top-center">
+      <h1 id="tApp">Greenle – תזכורות לעציץ</h1>
+    </div>
+</header>
+
+  <div class="top-actions">
+    <a class="top-btn" id="btnWebsite" href="https://greenle.net" target="_blank" rel="noopener">לאתר Greenle</a>
+    <a class="top-btn" id="btnContact" href="mailto:info@greenle.net?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20Greenle" target="_blank" rel="noopener">שלח מייל</a>
+  </div>
+
+
+  <div class="hero">
+    <div class="muted" id="status"></div>
+</div>
+
+  <div class="card" id="cardBefore">
+    <div class="row" style="justify-content:space-between">
+      <b id="tBefore">הודעות מערכת</b>
+      <span class="muted" id="beforeHint">לפני “התחל” זה מידע בלבד — בלי תזכורות.</span>
+    </div>
+    <div class="sep"></div>
+    <div id="systemMessages"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <b id="tSettings">הגדרות</b>
+      <span class="muted" id="timeSummary"></span>
+    </div>
+    <div class="sep"></div>
+    <div class="row">
+      <label for="timeInput" class="muted" id="tPref">שעת התחלה להתראות</label>
+      <select id="timeInput"></select>
+      <button id="saveTime" class="ghost">שמור</button>
+      <span class="muted" id="tDefaultHint">ברירת מחדל 09:00</span>
+    </div>
+    <div class="sep"></div>
+    <div class="row">
+      <button id="startBtn" class="primary">התחל</button>
+      <button id="pauseBtn">עצור</button>
+      <button id="resumeBtn" class="primary">המשך</button>
+    </div>
+  </div>
+
+  <div class="card" id="cardWater">
+    <div class="row" style="justify-content:space-between">
+      <b id="tWater">בדיקת מים</b>
+      <span class="muted" id="nextWater"></span>
+    </div>
+    <p class="muted" id="waterText">הגיע הזמן לבדוק לי את רמת המים. אם הם מתחת לחצי – בבקשה למלא עד המקסימום.</p>
+    <div class="row">
+      <button id="waterChecked" class="primary">בדקתי</button>
+      <button id="waterSnooze">תזכיר לי מאוחר יותר</button>
+      <button id="waterCancel" class="danger">בטל התראות מים</button>
+    </div>
+  </div>
+
+  <div class="card" id="cardNutr">
+    <div class="row" style="justify-content:space-between">
+      <b id="tNutr">החלפת מים + דשן</b>
+      <span class="muted" id="nextNutr"></span>
+    </div>
+    <p class="muted" id="nutrText">הגיע הזמן להחליף את המים במיכל ולהוסיף לי דשן.</p>
+    <div class="row">
+      <button id="nutrDone" class="primary">החלפתי מים והוספתי דשן</button>
+      <button id="nutrSnooze">תזכיר לי מאוחר יותר</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span class="muted" style="font-size:12px">Greenle</span>
+</div>
+  </footer>
+
+<script>
+(() => {
+  // Register SW
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js?v=3.3.0');
+  }
+
+  const KEY_V2 = "greenle_reminders_v2";
+  const KEY_V1 = "greenle_reminders_v1";
+
+  const FALLBACK_CONFIG = {
+    active_window_end: "21:00",
+    snooze_hours: 4,
+    water_interval_days: 7,
+    nutrient_interval_days: 30,
+    user_default_start_time: "09:00",
+    mailto_address: "info@greenle.net",
+    mailto_subject: "פנייה מאפליקציית Greenle",
+    website_url: "https://greenle.net"
+  };
+
+  const FALLBACK_MESSAGES = {
+system_seed_info: "בשלב הזריעה אין צורך להוסיף דשן למיכל.",
+    quiet_hours: "שעות שקט: 21:01–09:00. כל תזכורת שתיפול בשעות אלו תידחה לשעת ההתחלה שנבחרה.",
+    water_primary: "הגיע הזמן לבדוק לי את רמת המים. אם הם מתחת לחצי – בבקשה למלא עד המקסימום.",
+    water_repeat: "רק תזכורת קטנה – עדיין לא בדקנו את המים.",
+    nutr_primary: "הגיע הזמן להחליף את המים במיכל ולהוסיף לי דשן.",
+    nutr_repeat: "רק תזכורת קטנה – עדיין לא החלפנו את המים והדשן.",
+    title_water: "Greenle – בדיקת מים",
+    title_nutr: "Greenle – מים + דשן"
+  };
+
+  let CONFIG = {...FALLBACK_CONFIG};
+  let MSG = {...FALLBACK_MESSAGES};
+
+  async function loadRemoteJson(path) {
+    const res = await fetch(path, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  }
+
+  async function bootConfig() {
+    try {
+      const cfg = await loadRemoteJson("./config.json");
+      CONFIG = {...CONFIG, ...cfg};
+    } catch(e) {}
+    try {
+      const he = await loadRemoteJson("./i18n/he.json");
+      // accept either flat key->text, or nested
+      MSG = {...MSG, ...he};
+    } catch(e) {}
+
+    // Apply to UI
+    document.getElementById("btnWebsite").href = CONFIG.website_url || FALLBACK_CONFIG.website_url;
+    document.getElementById("btnContact").href =
+      `mailto:${encodeURIComponent(CONFIG.mailto_address || FALLBACK_CONFIG.mailto_address)}?subject=${encodeURIComponent(CONFIG.mailto_subject || FALLBACK_CONFIG.mailto_subject)}`;
+document.getElementById("tDefaultHint").textContent = `ברירת מחדל ${CONFIG.user_default_start_time || FALLBACK_CONFIG.user_default_start_time}`;
+    document.getElementById("waterText").textContent = MSG.water_primary || FALLBACK_MESSAGES.water_primary;
+    document.getElementById("nutrText").textContent = MSG.nutr_primary || FALLBACK_MESSAGES.nutr_primary;
+
+    // snooze label
+    const sh = Number(CONFIG.snooze_hours || FALLBACK_CONFIG.snooze_hours);
+    document.getElementById("waterSnooze").textContent = `תזכיר לי מאוחר יותר (${sh} שעות)`;
+    document.getElementById("nutrSnooze").textContent  = `תזכיר לי מאוחר יותר (${sh} שעות)`;
+  }
+
+  function now() { return Date.now(); }
+  function toDateStr(ts) {
+    const d = new Date(ts);
+    return d.toLocaleString("he-IL", { dateStyle:"medium", timeStyle:"short" });
+  }
+  function parseTimeToMinutes(t) {
+    const [h,m] = String(t).split(":").map(Number);
+    return h*60 + m;
+  }
+  function setTimeOnDate(baseTs, hhmm) {
+    const d = new Date(baseTs);
+    const [h,m] = String(hhmm).split(":").map(Number);
+    d.setHours(h, m, 0, 0);
+    return d.getTime();
+  }
+
+  function bumpToAllowed(ts, preferredStart, activeEnd) {
+    const startM = parseTimeToMinutes(preferredStart);
+    const endM   = parseTimeToMinutes(activeEnd);
+    const d = new Date(ts);
+    const mins = d.getHours()*60 + d.getMinutes();
+
+    // Before window start -> today at start
+    if (mins < startM) {
+      return setTimeOnDate(ts, preferredStart);
+    }
+    // After (or at) window end -> next day at start
+    if (mins >= endM) {
+      const next = new Date(ts);
+      next.setDate(next.getDate()+1);
+      next.setHours(0,0,0,0);
+      return setTimeOnDate(next.getTime(), preferredStart);
+    }
+    return ts;
+  }
+
+  function computeNextCycleFrom(anchorTs, days, preferredStart) {
+    const base = anchorTs + Number(days)*24*60*60*1000;
+    const atTime = setTimeOnDate(base, preferredStart);
+    return bumpToAllowed(atTime, preferredStart, CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end);
+  }
+
+  function ensurePermission() {
+    if (!("Notification" in window)) return Promise.resolve(false);
+    if (Notification.permission === "granted") return Promise.resolve(true);
+    if (Notification.permission === "denied") return Promise.resolve(false);
+    return Notification.requestPermission().then(p => p === "granted");
+  }
+
+  function notify(title, body) {
+    if (!("Notification" in window)) { alert(body); return; }
+    if (Notification.permission === "granted") new Notification(title, { body });
+  }
+
+  function loadState() {
+    try {
+      const v2 = localStorage.getItem(KEY_V2);
+      if (v2) return JSON.parse(v2) || {};
+      const v1 = localStorage.getItem(KEY_V1);
+      if (v1) {
+        const old = JSON.parse(v1) || {};
+        // Minimal migration
+        const migrated = {
+          preferredTime: old.preferredTime,
+          started: old.started,
+          paused: old.paused,
+          startedAt: old.startedAt,
+          pausedAt: old.pausedAt,
+          waterCancelled: old.waterCancelled
+        };
+        localStorage.setItem(KEY_V2, JSON.stringify(migrated));
+        return migrated;
+      }
+      return {};
+    } catch {
+      return {};
+    }
+  }
+  function saveState(s) { localStorage.setItem(KEY_V2, JSON.stringify(s)); }
+
+  function initState() {
+    const s = loadState();
+    const def = CONFIG.user_default_start_time || FALLBACK_CONFIG.user_default_start_time;
+
+    if (!s.preferredTime) s.preferredTime = def;
+    if (s.started == null) s.started = false;
+    if (s.paused == null) s.paused = false;
+    if (s.waterCancelled == null) s.waterCancelled = false;
+
+    // pending flags: waiting for confirmation
+    if (s.waterPending == null) s.waterPending = false;
+    if (s.nutrPending == null) s.nutrPending = false;
+
+    saveState(s);
+  }
+
+  function startProgram() {
+    const s = loadState();
+    s.started = true;
+    s.paused = false;
+    s.startedAt = now();
+    s.waterPending = false;
+    s.nutrPending = false;
+    s.waterCancelled = false;
+
+    s.nextWaterAt = computeNextCycleFrom(s.startedAt, CONFIG.water_interval_days || FALLBACK_CONFIG.water_interval_days, s.preferredTime);
+    s.nextNutrAt  = computeNextCycleFrom(s.startedAt, CONFIG.nutrient_interval_days || FALLBACK_CONFIG.nutrient_interval_days, s.preferredTime);
+    saveState(s);
+    updateUI();
+  }
+
+  // "עצור" = עצירה מלאה וחזרה למסך ההתחלה (לא רק Pause)
+  function pauseProgram() {
+    const s = loadState();
+    if (!s.started) return;
+
+    // keep user's preferred time, reset the program state
+    const keepPreferred = s.preferredTime;
+    const next = {
+      started: false,
+      paused: false,
+      preferredTime: keepPreferred
+    };
+    saveState(next);
+    updateUI();
+  }
+
+  function resumeProgram() {
+    const s = loadState();
+    if (!s.started || !s.paused) return;
+    const delta = now() - (s.pausedAt || now());
+    if (s.nextWaterAt) s.nextWaterAt += delta;
+    if (s.nextNutrAt)  s.nextNutrAt  += delta;
+    s.paused = false;
+    delete s.pausedAt;
+    saveState(s);
+    updateUI();
+  }
+
+  function resetWaterCycle() {
+    const s = loadState();
+    if (!s.started) return;
+    s.waterPending = false;
+    s.waterCancelled = false;
+    s.nextWaterAt = computeNextCycleFrom(now(), CONFIG.water_interval_days || FALLBACK_CONFIG.water_interval_days, s.preferredTime);
+    saveState(s);
+    updateUI();
+  }
+
+  function resetNutrCycle() {
+    const s = loadState();
+    if (!s.started) return;
+    s.nutrPending = false;
+    s.nextNutrAt = computeNextCycleFrom(now(), CONFIG.nutrient_interval_days || FALLBACK_CONFIG.nutrient_interval_days, s.preferredTime);
+    saveState(s);
+    updateUI();
+  }
+
+  function snoozeWater() {
+    const s = loadState();
+    if (!s.started || s.waterCancelled) return;
+    s.waterPending = true;
+    const sh = Number(CONFIG.snooze_hours || FALLBACK_CONFIG.snooze_hours);
+    const ts = now() + sh*60*60*1000;
+    s.nextWaterAt = bumpToAllowed(ts, s.preferredTime, CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end);
+    saveState(s);
+    updateUI();
+  }
+
+  function snoozeNutr() {
+    const s = loadState();
+    if (!s.started) return;
+    s.nutrPending = true;
+    const sh = Number(CONFIG.snooze_hours || FALLBACK_CONFIG.snooze_hours);
+    const ts = now() + sh*60*60*1000;
+    s.nextNutrAt = bumpToAllowed(ts, s.preferredTime, CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end);
+    saveState(s);
+    updateUI();
+  }
+
+  function cancelWater() {
+    const s = loadState();
+    s.waterCancelled = true;
+    s.waterPending = false;
+    saveState(s);
+    updateUI();
+  }
+
+  function savePreferredTime(newTime) {
+    const s = loadState();
+    const def = CONFIG.user_default_start_time || FALLBACK_CONFIG.user_default_start_time;
+    s.preferredTime = newTime || def;
+
+    // V3: only whole hours, and only within activity hours (09:00–21:00)
+    if (s.preferredTime && s.preferredTime.includes(":")) {
+      const parts = s.preferredTime.split(":");
+      const hh = parts[0].padStart(2,"0");
+      s.preferredTime = `${hh}:00`;
+    }
+    const h = Number(String(s.preferredTime).split(":")[0]);
+    if (!(h >= 9 && h <= 21)) {
+      s.preferredTime = def;
+    }
+
+    // Guard: start time must be before window end
+    const startM = parseTimeToMinutes(s.preferredTime);
+    const endM = parseTimeToMinutes(CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end);
+    if (startM >= endM) {
+      // snap to default if invalid
+      s.preferredTime = def;
+    }
+
+    // Spec: changing start hour restarts counting from now (if started)
+    if (s.started) {
+      const anchor = now();
+      if (!s.waterCancelled) {
+        s.waterPending = false;
+        s.nextWaterAt = computeNextCycleFrom(anchor, CONFIG.water_interval_days || FALLBACK_CONFIG.water_interval_days, s.preferredTime);
+      }
+      s.nutrPending = false;
+      s.nextNutrAt = computeNextCycleFrom(anchor, CONFIG.nutrient_interval_days || FALLBACK_CONFIG.nutrient_interval_days, s.preferredTime);
+    }
+
+    saveState(s);
+    updateUI();
+  }
+
+  function updateUI() {
+    const s = loadState();
+
+    // system messages (extendable)
+    const system = [
+      { id: "seed-info", text: (MSG.system_seed_info || FALLBACK_MESSAGES.system_seed_info) },
+      { id: "quiet-hours", text: (MSG.quiet_hours || FALLBACK_MESSAGES.quiet_hours) }
+    ];
+    const msgDiv = document.getElementById("systemMessages");
+    msgDiv.innerHTML = system.map(m => `<div style="margin:8px 0">• ${m.text}</div>`).join("");
+    document.getElementById("cardBefore").style.display = s.started ? "none" : "block";
+
+    // status
+    const status = document.getElementById("status");
+    if (!s.started) status.textContent = "התכנית עדיין לא התחילה. לחץ “התחל” כדי להתחיל ספירה.";
+    else if (s.paused) status.textContent = "התכנית עצורה.";
+    else status.textContent = "התכנית פעילה.";
+
+    // window summary
+    const end = CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end;
+    const endDisplay = (String(end).endsWith(":01")) ? String(end).replace(":01",":00") : end;
+    document.getElementById("timeSummary").textContent = `שעות פעילות: ${s.preferredTime}–${endDisplay}`;
+
+    // buttons visibility
+    document.getElementById("startBtn").style.display = s.started ? "none" : "inline-flex";
+    document.getElementById("pauseBtn").style.display = (s.started && !s.paused) ? "inline-flex" : "none";
+    document.getElementById("resumeBtn").style.display = (s.started && s.paused) ? "inline-flex" : "none";
+
+    // time input
+      // Build hour-only dropdown for activity hours 09:00–21:00
+  const timeSel = document.getElementById("timeInput");
+  timeSel.innerHTML = "";
+  for (let h=9; h<=21; h++) {
+    const hh = String(h).padStart(2,"0");
+    const v = `${hh}:00`;
+    const opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    timeSel.appendChild(opt);
+  }
+  timeSel.value = s.preferredTime || (CONFIG.user_default_start_time || FALLBACK_CONFIG.user_default_start_time);
+
+    // reminders cards
+    const showCards = s.started;
+    document.getElementById("cardWater").style.display = showCards ? "block" : "none";
+    document.getElementById("cardNutr").style.display  = showCards ? "block" : "none";
+
+    // next times + dynamic texts
+    const nextWater = document.getElementById("nextWater");
+    const nextNutr  = document.getElementById("nextNutr");
+
+    if (s.waterCancelled) {
+      nextWater.textContent = "כבוי";
+      document.getElementById("waterText").textContent = MSG.water_primary || FALLBACK_MESSAGES.water_primary;
+    } else {
+      nextWater.textContent = s.nextWaterAt ? `הבא: ${toDateStr(s.nextWaterAt)}` : "";
+      document.getElementById("waterText").textContent = (s.waterPending ? (MSG.water_repeat || FALLBACK_MESSAGES.water_repeat) : (MSG.water_primary || FALLBACK_MESSAGES.water_primary));
+    }
+
+    nextNutr.textContent  = s.nextNutrAt ? `הבא: ${toDateStr(s.nextNutrAt)}` : "";
+    document.getElementById("nutrText").textContent = (s.nutrPending ? (MSG.nutr_repeat || FALLBACK_MESSAGES.nutr_repeat) : (MSG.nutr_primary || FALLBACK_MESSAGES.nutr_primary));
+
+    // cancel button
+    document.getElementById("waterCancel").style.display = s.waterCancelled ? "none" : "inline-flex";
+    document.getElementById("waterChecked").disabled = s.waterCancelled;
+    document.getElementById("waterSnooze").disabled  = s.waterCancelled;
+  }
+
+  async function tick() {
+    const s = loadState();
+    if (!s.started || s.paused) return;
+
+    const t = now();
+    const end = CONFIG.active_window_end || FALLBACK_CONFIG.active_window_end;
+    const sh = Number(CONFIG.snooze_hours || FALLBACK_CONFIG.snooze_hours);
+
+    // Water reminder (primary or repeat until confirmed)
+    if (!s.waterCancelled && s.nextWaterAt && t >= s.nextWaterAt) {
+      const ok = await ensurePermission();
+      if (ok) {
+        const body = s.waterPending ? (MSG.water_repeat || FALLBACK_MESSAGES.water_repeat) : (MSG.water_primary || FALLBACK_MESSAGES.water_primary);
+        notify(MSG.title_water || FALLBACK_MESSAGES.title_water, body);
+      }
+      s.waterPending = true;
+      s.nextWaterAt = bumpToAllowed(t + sh*60*60*1000, s.preferredTime, end);
+      saveState(s);
+      updateUI();
+      return;
+    }
+
+    // Nutr reminder (primary or repeat until confirmed)
+    if (s.nextNutrAt && t >= s.nextNutrAt) {
+      const ok = await ensurePermission();
+      if (ok) {
+        const body = s.nutrPending ? (MSG.nutr_repeat || FALLBACK_MESSAGES.nutr_repeat) : (MSG.nutr_primary || FALLBACK_MESSAGES.nutr_primary);
+        notify(MSG.title_nutr || FALLBACK_MESSAGES.title_nutr, body);
+      }
+      s.nutrPending = true;
+      s.nextNutrAt = bumpToAllowed(t + sh*60*60*1000, s.preferredTime, end);
+      saveState(s);
+      updateUI();
+      return;
+    }
+  }
+
+  // Wire UI
+  document.getElementById("startBtn").onclick = startProgram;
+  document.getElementById("pauseBtn").onclick = pauseProgram;
+  document.getElementById("resumeBtn").onclick = resumeProgram;
+
+  document.getElementById("waterChecked").onclick = resetWaterCycle;
+  document.getElementById("waterSnooze").onclick  = snoozeWater;
+  document.getElementById("waterCancel").onclick  = cancelWater;
+
+  document.getElementById("nutrDone").onclick   = resetNutrCycle;
+  document.getElementById("nutrSnooze").onclick = snoozeNutr;
+
+  document.getElementById("saveTime").onclick = () => savePreferredTime(document.getElementById("timeInput").value);
+
+  (async () => {
+    await bootConfig();
+    initState();
+    // v5 rule: always start on the initial screen.
+// Do not auto-resume a previous 'started' state on page load.
+(function forceInitialScreen(){
+  const s = loadState();
+  const keepPreferred = s.preferredTime || DEFAULT_PREFERRED_TIME;
+  saveState({ started:false, paused:false, preferredTime: keepPreferred });
+})();
+
+    updateUI();
+    setInterval(tick, 30000);
+  })();
+})();
+</script>
+
+  <footer class="version">גרסה: v5.0</footer>
+</body>
+</html>

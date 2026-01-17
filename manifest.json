@@ -1,0 +1,22 @@
+{
+  "name": "Greenle – תזכורות לעציץ",
+  "short_name": "Greenle",
+  "start_url": "./index.html?v=4.0",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2D5B39",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

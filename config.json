@@ -1,0 +1,11 @@
+{
+  "active_window_end": "21:00",
+  "snooze_hours": 4,
+  "water_interval_days": 7,
+  "nutrient_interval_days": 30,
+  "user_default_start_time": "09:00",
+  "website_url": "https://greenle.net",
+  "mailto_address": "info@greenle.net",
+  "mailto_subject": "פנייה מאפליקציית Greenle",
+  "app_version": "v3.4"
+}
